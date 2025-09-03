@@ -1,0 +1,5 @@
+Given the following news summary for {stock_name} ({stock_symbol}):
+
+{agent_one_output}
+
+Determine the content angle and tone for a blog post. The voice should be 'sector_specialist'. Justify your chosen tone and angle based on the news. If the news summary is "PASS", indicate that no content strategy is needed.

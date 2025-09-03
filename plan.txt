@@ -1,0 +1,161 @@
+Final System Architecture Plan
+Hierarchical Structure:
+
+Level 1: Voice/Persona (Sector Specialist, Retail Investor, Technical Trader, etc.)
+Level 2: Sector (Banking, IT, Pharma, Auto, etc.)
+Level 3: Scope (Individual Stock, Sub-sector, Sector Theme, Cross-sector)
+
+Agent Workflow:
+
+Agent A: News Finder & Validator
+Agent B: Content Strategist & Voice Selector
+Agent C: Post Writer & Formatter
+
+Prompt Strategy:
+
+Modular Composition: Base prompts + layered modifiers
+Smart Fallbacks: Specific → Voice+Sector → Voice Only → Default
+Runtime Assembly: Combine prompt components based on configuration
+
+MVP Configuration:
+
+Voice: Sector Specialist only
+Sector: Banking only
+Scope: Individual stocks only
+Volume: 5-10 posts/day
+Output: HTML formatted forum posts
+
+Scaling Path:
+
+Phase 1: Add new voices (Retail Investor, Technical Trader)
+Phase 2: Add new sectors (IT, Pharma)
+Phase 3: Add new scopes (Sub-sector analysis, Sector themes)
+Phase 4: Add specialized prompt combinations as needed
+
+Key Anti-Repetition Features:
+
+Large pools of opening line variations
+Multiple content structure approaches
+Voice-specific language patterns
+Natural flow without rigid section headers
+
+Quality Control:
+
+Agent A can PASS if no significant news
+Agent B validates content strategy
+Agent C ensures natural, discussion-focused output
+
+Instructions for Your Coding Agent:
+Build a Python-based multi-agent system with:
+
+Configuration-driven architecture supporting Voice × Sector × Scope combinations
+Modular prompt system with base prompts + layered modifiers
+Sequential API workflow (Gemini API calls for each agent)
+Smart prompt fallback logic (specific to default)
+Anti-repetition mechanisms (variety pools, structure rotation)
+Quality filtering (PASS functionality, validation between agents)
+HTML output formatting per system requirements
+Scalable design allowing easy addition of new voices/sectors/scopes
+Error handling and retry logic for API calls
+Configuration file system to manage prompt variations and parameters
+
+Start with MVP scope and build expansion capabilities into the foundation.
+
+
+
+
+Step-by-Step Development Plan
+Step 1: Basic Foundation Setup
+Task: Create basic project structure and configuration system
+Deliverables:
+
+Project folder structure with separate files for agents, prompts, config
+Basic configuration file (JSON/YAML) to store voice/sector/scope combinations
+Simple configuration loader function
+Basic logging setup
+Requirements.txt with necessary dependencies
+
+Success Criteria: Can load and read configuration, basic project runs without errors
+
+Step 2: Single Agent Implementation
+Task: Build one working agent (Agent A - News Finder)
+Deliverables:
+
+Single function that calls Gemini API
+Basic prompt for finding banking news
+Error handling for API calls
+Test with 2-3 stock names (HDFC Bank, ICICI Bank)
+Agent returns structured response (news summary or "PASS")
+
+Success Criteria: Agent A successfully finds banking news and returns consistent format
+
+Step 3: Add Second Agent
+Task: Implement Agent B (Content Strategist)
+Deliverables:
+
+Agent B function that takes Agent A output as input
+Basic prompt for content strategy selection
+Simple voice selection logic (start with just "Sector Specialist")
+Connection between Agent A and Agent B outputs
+
+Success Criteria: Agent B receives news from Agent A and outputs content strategy
+
+Step 4: Complete Agent Chain
+Task: Add Agent C (Writer) and connect all three
+Deliverables:
+
+Agent C function for blog post writing
+Basic sector specialist writing prompt
+Sequential execution: A → B → C
+HTML output formatting
+End-to-end test with one stock
+
+Success Criteria: Complete workflow produces one HTML blog post from stock input
+
+Step 5: Add Basic Prompt Modularity
+Task: Implement modular prompt system
+Deliverables:
+
+Separate prompt files/sections for each agent
+Base prompts + modifier system
+Configuration-driven prompt selection
+Test with 2-3 different banking stocks
+
+Success Criteria: Same agents produce varied content using modular prompts
+
+Step 6: Add Anti-Repetition Features
+Task: Implement variety mechanisms
+Deliverables:
+
+Pool of opening line variations (at least 10)
+Multiple content structure approaches
+Randomization logic for variety
+Test with 10+ posts to verify uniqueness
+
+Success Criteria: 10 posts show clear structural and opening variety
+
+Step 7: Add Quality Control & Error Handling
+Task: Implement robust error handling and validation
+Deliverables:
+
+PASS functionality when no significant news
+API retry logic with exponential backoff
+Output validation between agents
+Comprehensive error logging
+
+Success Criteria: System handles API failures gracefully, filters low-quality content
+
+Step 8: Batch Processing Setup
+Task: Enable multiple stock processing
+Deliverables:
+
+Input list processing (multiple stocks)
+Batch execution logic
+Results collection and storage
+Basic scheduling capability
+
+Success Criteria: Can process 5-10 stocks in sequence, save all outputs
+
+
+
+

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Stock Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active" data-section="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-section="posts">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Posts</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-section="prompts">
+                        <span class="nav-icon">🤖</span>
+                        <span class="nav-text">Prompts</span>
+                    </a></li>
+                    <li><a href="#" class="nav-item" data-section="batch-summary">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-text">Batch Summary</span>
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="content-actions" id="content-actions">
+                    <!-- Dynamic action buttons will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="content-body">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>Recent Analysis</h3>
+                            <div id="recent-analysis">
+                                <p>Loading recent analysis...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>System Status</h3>
+                            <div id="system-status">
+                                <div class="status-item">
+                                    <span class="status-label">API Status:</span>
+                                    <span class="status-value" id="api-status">Checking...</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Last Update:</span>
+                                    <span class="status-value" id="last-update">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="btn btn-primary" onclick="runAnalysis()">Run New Analysis</button>
+                                <button class="btn btn-secondary" onclick="viewReports()">View Reports</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Posts Section -->
+                <section id="posts-section" class="content-section">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Stock</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="posts-table-body">
+                                <tr>
+                                    <td>KOTAKBANK</td>
+                                    <td>2025-08-31</td>
+                                    <td><span class="status-badge success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" onclick="previewPost('KOTAKBANK_20250831_134614.html')">Preview</button>
+                                        <button class="btn btn-sm btn-outline" onclick="downloadPost('KOTAKBANK_20250831_134614.html')">Download</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>AXISBANK</td>
+                                    <td>2025-08-31</td>
+                                    <td><span class="status-badge success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline" onclick="previewPost('AXISBANK_20250831_135311.html')">Preview</button>
+                                        <button class="btn btn-sm btn-outline" onclick="downloadPost('AXISBANK_20250831_135311.html')">Download</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Prompts Section -->
+                <section id="prompts-section" class="content-section">
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select id="agent-filter" onchange="filterPrompts()">
+                                <option value="">All Agents</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select id="status-filter" onchange="filterPrompts()">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <input type="text" id="search-prompts" placeholder="Search prompts..." oninput="filterPrompts()">
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Agent</th>
+                                    <th>Status</th>
+                                    <th>Last Modified</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prompts-table-body">
+                                <!-- Prompts will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Batch Summary Section -->
+                <section id="batch-summary-section" class="content-section">
+                    <div id="batch-summary-content">
+                        <p>Loading batch summary...</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Preview Drawer -->
+        <aside class="preview-drawer" id="preview-drawer">
+            <div class="drawer-header">
+                <h3 id="drawer-title">Preview</h3>
+                <button class="drawer-close" onclick="closePreviewDrawer()">&times;</button>
+            </div>
+            <div class="drawer-content" id="drawer-content">
+                <p>Select an item to preview</p>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Modals -->
+    <div id="prompt-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Prompt</h3>
+                <button class="modal-close" onclick="closePromptModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-prompt-name">Prompt Name:</label>
+                    <input type="text" id="modal-prompt-name" placeholder="Enter prompt name">
+                </div>
+                <div class="form-group">
+                    <label for="modal-prompt-agent">Agent:</label>
+                    <select id="modal-prompt-agent">
+                        <!-- Options will be loaded dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modal-prompt-content">Content:</label>
+                    <textarea id="modal-prompt-content" rows="10" placeholder="Enter prompt content..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="modal-prompt-status">Status:</label>
+                    <select id="modal-prompt-status">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePromptModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="savePromptFromModal()">Save</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Loading posts...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

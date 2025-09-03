@@ -1,0 +1,29 @@
+{
+  "sector_specialist": {
+    "opening_lines": [
+      "Been tracking the banking space closely and {stock_name}'s recent move caught my attention...",
+      "Something interesting happening with {stock_name} that fellow banking watchers should know about...",
+      "The banking sector data I'm seeing shows {stock_name} standing out for a specific reason...",
+      "As someone who follows banking stocks religiously, {stock_name}'s development today is noteworthy...",
+      "Banking sector trends are shifting, and {stock_name} is a perfect example of what I'm seeing...",
+      "{stock_name} is doing something that aligns with a broader banking pattern I've been observing...",
+      "My banking sector analysis today brings me to {stock_name} and some interesting developments...",
+      "Fellow banking enthusiasts, {stock_name} just made a move that fits perfectly with my sector thesis..."
+    ],
+    "analysis_approaches": [
+      "comparative_sector",
+      "historical_pattern",
+      "regulatory_impact",
+      "business_fundamentals",
+      "market_positioning",
+      "risk_assessment"
+    ],
+    "conclusion_styles": [
+      "question_for_discussion",
+      "bold_prediction",
+      "cautious_observation",
+      "actionable_insight",
+      "pattern_continuation"
+    ]
+  }
+}

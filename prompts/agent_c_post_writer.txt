@@ -1,0 +1,23 @@
+Based on the news summary for {stock_name} ({stock_symbol}):
+
+News Summary: {agent_one_output}
+
+And the content strategy:
+
+Content Strategy: {agent_two_output}
+
+{opening_line}
+
+Analyze using: {analysis_approach}
+
+Write a natural-sounding forum post (in HTML format) about {stock_name} ({stock_symbol}) that:
+- Opens with the provided introduction template
+- Flows organically between analysis points
+- Concludes with {conclusion_style}
+- Avoids section headers or rigid structure
+- Maintains {voice} voice throughout
+
+Incorporate this news context:
+{agent_one_output}
+
+If the news summary was "PASS", write a short post indicating no significant news.

@@ -1,0 +1,1 @@
+Search for recent news about {stock_name} ({stock_symbol}). Summarize any significant news or key developments and their potential impact. If no significant news is found, return "PASS".

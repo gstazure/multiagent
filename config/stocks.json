@@ -1,0 +1,9 @@
+{
+  "stocks": [
+    {"name": "HDFC Bank", "symbol": "HDFCBANK", "sector": "banking"},
+    {"name": "ICICI Bank", "symbol": "ICICIBANK", "sector": "banking"},
+    {"name": "State Bank of India", "symbol": "SBIN", "sector": "banking"},
+    {"name": "Kotak Mahindra Bank", "symbol": "KOTAKBANK", "sector": "banking"},
+    {"name": "Axis Bank", "symbol": "AXISBANK", "sector": "banking"}
+  ]
+}
